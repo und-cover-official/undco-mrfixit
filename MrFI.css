@@ -1,0 +1,731 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #333333;
+    color: white;
+}
+
+header {
+    background: #222222;
+    padding: 15px;
+    text-align: center;
+    align-items: center;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+nav li {
+    display: inline;
+    margin: 0 10px;
+}
+
+nav a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+.hero {
+    text-align: center;
+    padding: 40px;
+}
+
+.productos {
+    padding: 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.producto {
+    background: #222222;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.3s;
+    text-decoration: none;
+    color: white;
+    
+}
+
+.producto img {
+    width: 150px;
+}
+
+.producto:hover {
+    transform: scale(1.1);
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 0;
+}
+
+nav li {
+    list-style: none;
+}
+
+.nav-btn {
+    display: inline-block;
+    background: linear-gradient(to right, #00c0a0, #00af6c);
+    padding: 50px 15px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #ffffff;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.nav-btn:hover {
+    transform: scale(1.1);
+    background: linear-gradient(to right, #00d4b1, #00af6c);
+}
+
+.layout {
+    display: flex;
+}
+
+.sidebar {
+    width: 150px;
+    height: 100vh;
+    background: #222222;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar .nav-btn {
+    text-align: center;
+}
+
+.contenido {
+    flex: 1;
+    padding: 20px;
+}
+
+.contenido h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.seccion-titulo {
+    margin-top: 30px;
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    background: linear-gradient(to right, #00d4b1, #00af49);
+    border-left: 5px solid #222222;
+    color: #ffffff;
+}
+
+.amd {
+    border-left: 5px solid #ff0800;
+}
+
+.intel {
+    border-left: 5px solid #3c87ff;
+}
+
+.nvidia {
+    border-left: 5px solid #15ff00;
+}
+
+
+/* Plantilla de productos */
+/* Plantilla de productos */
+/* Plantilla de productos */
+
+
+.header-producto {
+    padding: 10px;
+}
+
+.logo-mini {
+    width: 120px;
+}
+
+.contenedor-general {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.producto-container {
+    display: flex;
+    gap: 40px;
+    padding: 40px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.galeria {
+    display: flex;
+    gap: 15px;
+}
+
+.miniaturas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.miniaturas img {
+    width: 70px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: transform 0.2s;
+}
+
+.miniaturas img:hover {
+    transform: scale(1.1);
+}
+
+.imagen-principal img {
+    width: 400px;
+    border-radius: 10px;
+}
+
+.info-producto {
+    max-width: 400px;
+}
+
+.btn-video {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px;
+    background: #1e293b;
+    color: #38bdf8;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.btn-video:hover {
+    transform: scale(1.05);
+    background: #334155;
+}
+
+.precio {
+    font-size: 24px;
+    color: #38bdf8;
+    margin: 10px 0;
+}
+
+.descripcion {
+    margin-bottom: 20px;
+}
+
+.btn-carrito {
+    background: #2563eb;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-carrito:hover {
+    background: #1d4ed8;
+}
+
+/* Cajas de información del servicio (estilo foro) */
+
+.caja {
+    background: #111111;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.caja h2 {
+    margin-top: 0;
+}
+
+.caja p {
+    line-height: 1.6;
+}
+
+.video-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.video-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.caja-contacto {
+    text-align: center;
+}
+
+.btn-whatsapp {
+    display: inline-block;
+    background: linear-gradient(to right, #00c0a0, #00af6c);
+    padding: 15px 30px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+.btn-whatsapp:hover {
+    transform: scale(1.05);
+}
+
+
+/* Adaptación a pantallas */
+
+/* PC: contenido centrado con ancho limitado y sidebar fijo al hacer scroll */
+.sidebar {
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+}
+
+.contenido {
+    max-width: 900px;
+    margin: 0 auto;
+    min-width: 0;
+}
+
+/* Celular / pantallas angostas: sidebar arriba en horizontal */
+@media (max-width: 700px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        box-sizing: border-box;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .sidebar > img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .sidebar .nav-btn {
+        padding: 12px 20px;
+    }
+
+    .sidebar .nav-btn h3,
+    .sidebar .producto h2 {
+        margin: 0;
+        font-size: 1rem;
+    }
+
+    .sidebar .producto {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 15px;
+    }
+
+    .sidebar .producto img {
+        width: 30px;
+    }
+
+    .contenido {
+        padding: 15px;
+    }
+
+    .caja {
+        padding: 18px;
+    }
+
+    .btn-whatsapp {
+        display: block;
+    }
+}
+
+/* Caja de precio */
+
+.caja-precio {
+    max-width: 300px;
+    padding: 15px 25px;
+    text-align: center;
+}
+
+.caja-precio p {
+    margin: 4px 0;
+}
+
+.precio-monto {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #04ffd5;
+}
+
+.precio-etiqueta,
+.precio-nota {
+    color: #bbbbbb;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 700px) {
+    .caja-precio {
+        max-width: none;
+    }
+}
+
+/* Marcas premium */
+
+.marcas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.marca {
+    position: relative;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 15px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.marca img {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    object-fit: contain;
+    filter: grayscale(100%);
+    opacity: 0.85;
+    transition: filter 0.3s, opacity 0.3s;
+}
+
+.marca span {
+    color: #222222;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+/* Brillo que cruza la tarjeta */
+.marca::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(0, 212, 177, 0.3), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s;
+    pointer-events: none;
+}
+
+.marca:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 212, 177, 0.35);
+}
+
+.marca:hover img {
+    filter: none;
+    opacity: 1;
+}
+
+.marca:hover::after {
+    left: 125%;
+}
+
+/* En pantallas táctiles no hay hover, así que se ven a color siempre */
+@media (hover: none) {
+    .marca img {
+        filter: none;
+        opacity: 1;
+    }
+}
+
+/* Panel lateral nuevo */
+
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    box-sizing: border-box;
+    background: #1a1a1a;
+    border-right: 3px solid #00d4b1;
+    padding: 25px 15px;
+    gap: 25px;
+    align-items: center;
+}
+
+.sidebar-logo {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    flex: 1;
+}
+
+.menu-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 30px 15px;
+    border-radius: 8px;
+    border-left: 4px solid transparent;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.2s, border-color 0.2s, padding-left 0.2s;
+}
+
+.menu-link:hover {
+    background: #2a2a2a;
+    border-left-color: #00d4b1;
+    padding-left: 20px;
+}
+
+.menu-link img {
+    width: 50px;
+    height: 50px;
+}
+
+/* Botón de WhatsApp abajo del panel */
+.menu-wa {
+    margin-top: auto;
+    justify-content: center;
+    background: linear-gradient(to right, #1a1a1a, #1a1a1a);
+    border-left: none;
+}
+
+.menu-wa:hover {
+    background: linear-gradient(to right, #222222, #00af6c);
+    border-left: none;
+    padding-left: 15px;
+    transform: scale(1.05);
+}
+
+/* Celular: barra arriba */
+@media (max-width: 700px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        border-right: none;
+        border-bottom: 3px solid #00d4b1;
+        padding: 10px 12px;
+        gap: 10px;
+    }
+
+    .sidebar > .sidebar-logo {
+        width: 55px;
+        height: 55px;
+    }
+
+    .menu {
+        flex-direction: row;
+        justify-content: flex-end;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .menu-link {
+        padding: 10px 12px;
+        font-size: 0.95rem;
+    }
+
+    .menu-link:hover {
+        padding-left: 12px;
+    }
+
+    .menu-wa {
+        margin-top: 0;
+    }
+
+    .menu-wa:hover {
+        padding-left: 12px;
+    }
+}
+
+/* Formulario de contacto */
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.campo label,
+.campo .etiqueta {
+    display: block;
+    margin: 0 0 8px 0;
+    font-weight: bold;
+}
+
+.formulario select,
+.formulario textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    background: #222222;
+    color: #ffffff;
+    border: 2px solid #333333;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.formulario select:focus,
+.formulario textarea:focus {
+    outline: none;
+    border-color: #00d4b1;
+}
+
+.formulario textarea {
+    resize: vertical;
+}
+
+/* Opciones de dispositivo como botones */
+.opciones {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.opcion {
+    flex: 1;
+    min-width: 180px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.opcion input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.opcion span {
+    display: block;
+    padding: 14px;
+    text-align: center;
+    background: #222222;
+    border: 2px solid #333333;
+    border-radius: 8px;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.opcion:hover span {
+    border-color: #00d4b1;
+}
+
+.opcion input:checked + span {
+    border-color: #00d4b1;
+    background: #1f3a35;
+}
+
+.opcion input:focus-visible + span {
+    outline: 2px solid #ffffff;
+}
+
+/* Aviso amarillo de laptop */
+.aviso-laptop {
+    padding: 15px;
+    border: 2px solid #ffc107;
+    border-radius: 8px;
+    background: #2b2410;
+    color: #ffe08a;
+    line-height: 1.5;
+}
+
+.aviso-laptop[hidden] {
+    display: none;
+}
+
+/* El botón de enviar ocupa todo el ancho */
+.formulario .btn-whatsapp {
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+/* Checkbox de domicilio */
+
+.campo .check {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 14px;
+    background: #222222;
+    border: 2px solid #333333;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.campo .check:hover {
+    border-color: #00d4b1;
+}
+
+.check input {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    accent-color: #00d4b1;
+    cursor: pointer;
+}
+
+.check:has(input:checked) {
+    border-color: #00d4b1;
+    background: #1f3a35;
+}
+
+/* Aviso de precio */
+
+.aviso-precio {
+    padding: 15px;
+    border: 2px solid #00d4b1;
+    border-radius: 8px;
+    background: #12302b;
+    color: #b8f5ea;
+    line-height: 1.5;
+}
+
+.aviso-precio[hidden] {
+    display: none;
+}

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contacto</title>
+    <link rel="stylesheet" href="MrFI.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <a href="index.html" class="logo-link" title="Ir al inicio">
+            <img src="MrFILogo.png" class="sidebar-logo" alt="Mr. Fix-IT, ir al inicio">
+        </a>
+
+        <nav class="menu">
+            <a href="SOopti.html" class="menu-link menu-servicio">Optimización</a>
+            <a href="Mantenimiento.html" class="menu-link menu-servicio">Limpieza de PC</a>
+            <a href="GPU.html" class="menu-link menu-servicio">Tarjeta gráfica</a>
+
+            <p class="menu-lema">✔ Servicio a domicilio<br>✔ Productos premium</p>
+        </nav>
+    </aside>
+
+    <main class="contenido">
+
+        <h2 class="seccion-titulo">Cuéntame de tu problema</h2>
+
+        <section class="caja">
+            <form id="form-contacto" class="formulario">
+
+                <!-- Servicio -->
+                <div class="campo">
+                    <label for="servicio">Servicio requerido</label>
+                    <select id="servicio" required>
+                        <option value="" disabled selected>Elige una opción</option>
+                        <option>Optimización</option>
+                        <option>Mantenimiento</option>
+                        <option>Mantenimiento de GPU</option>
+                        <option>Otro</option>
+                    </select>
+                </div>
+
+                <!-- Dispositivo -->
+                <div class="campo">
+                    <p class="etiqueta">¿Qué dispositivo necesita el servicio?</p>
+                    <div class="opciones">
+                        <label class="opcion">
+                            <input type="radio" name="dispositivo" value="Computadora de escritorio / PC" required>
+                            <span>🖥️ Computadora de escritorio / PC</span>
+                        </label>
+                        <label class="opcion">
+                            <input type="radio" name="dispositivo" value="Laptop">
+                            <span>💻 Laptop</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Aviso laptop (oculto por defecto) -->
+                <div id="aviso-laptop" class="aviso-laptop" hidden>
+                    ⚠️ <strong>NO</strong> manejamos reparación de laptops ni microelectrónica, solo servicios de mantenimiento, optimización y mejora de componentes.
+                </div>
+
+                <!-- Servicio a domicilio (todos los servicios menos Optimización) -->
+<div id="bloque-domicilio" class="campo">
+    <label class="check">
+        <input type="checkbox" id="domicilio">
+        <span>🏠 Quiero el servicio a domicilio</span>
+    </label>
+</div>
+
+<!-- Modalidad (solo Optimización) -->
+<div id="bloque-modalidad" class="campo" hidden>
+    <p class="etiqueta">¿Cómo quieres tu optimización?</p>
+    <div class="opciones">
+        <label class="opcion">
+            <input type="radio" name="modalidad" value="Asistido en línea">
+            <span>🌐 Asistido en línea</span>
+        </label>
+        <label class="opcion">
+            <input type="radio" name="modalidad" value="A domicilio">
+            <span>🏠 A domicilio</span>
+        </label>
+    </div>
+</div>
+
+<!-- Aviso de precio -->
+<div id="aviso-precio" class="aviso-precio" hidden></div>
+
+                <!-- Problema -->
+                <div class="campo">
+                    <label for="problema">Añade un mensaje describiendo mejor lo que necesitas</label>
+                    <textarea id="problema" rows="6" required
+                        placeholder="Ejemplo: Necesito que limpien mi computadora"></textarea>
+                </div>
+
+                <button type="submit" class="btn-whatsapp">Enviar por WhatsApp</button>
+
+            </form>
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    const NUMERO = "50378386461";
+    const PRECIO_DOMICILIO = 5;
+    const PRECIO_EN_LINEA = "XX"; // cambia por tu precio
+
+    const form = document.getElementById("form-contacto");
+    const avisoLaptop = document.getElementById("aviso-laptop");
+    const selServicio = document.getElementById("servicio");
+    const bloqueDomicilio = document.getElementById("bloque-domicilio");
+    const chkDomicilio = document.getElementById("domicilio");
+    const bloqueModalidad = document.getElementById("bloque-modalidad");
+    const avisoPrecio = document.getElementById("aviso-precio");
+
+    // Aviso de laptop
+    form.querySelectorAll('input[name="dispositivo"]').forEach(function (radio) {
+        radio.addEventListener("change", function () {
+            avisoLaptop.hidden = (radio.value !== "Laptop");
+        });
+    });
+
+    // Muestra el checkbox o la modalidad según el servicio, y el aviso de precio
+    function actualizar() {
+        const esOpti = selServicio.value === "Optimización";
+
+        bloqueDomicilio.hidden = esOpti;
+        bloqueModalidad.hidden = !esOpti;
+
+        form.querySelectorAll('input[name="modalidad"]').forEach(function (r) {
+            r.required = esOpti;
+            if (!esOpti) r.checked = false;
+        });
+        if (esOpti) chkDomicilio.checked = false;
+
+        let texto = "";
+        if (esOpti) {
+            const m = form.querySelector('input[name="modalidad"]:checked');
+            if (m) {
+                texto = (m.value === "A domicilio")
+                    ? "🏠 El servicio a domicilio tiene un costo adicional de $" + PRECIO_DOMICILIO + "."
+                    : "🌐 El servicio asistido virtualmente no tiene costo adicional. Por favor instala AnyDesk en tu computadora (puedes borrarlo después)";
+            }
+        } else if (chkDomicilio.checked) {
+            texto = "🏠 El servicio a domicilio tiene un costo adicional de $" + PRECIO_DOMICILIO + ".";
+        }
+
+        avisoPrecio.textContent = texto;
+        avisoPrecio.hidden = (texto === "");
+    }
+
+    selServicio.addEventListener("change", actualizar);
+    chkDomicilio.addEventListener("change", actualizar);
+    form.querySelectorAll('input[name="modalidad"]').forEach(function (r) {
+        r.addEventListener("change", actualizar);
+    });
+
+    // Arma el mensaje y abre WhatsApp
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const servicio = selServicio.value;
+        const dispositivo = form.querySelector('input[name="dispositivo"]:checked').value;
+        const problema = document.getElementById("problema").value.trim();
+
+        let lineaEntrega;
+        if (servicio === "Optimización") {
+            const m = form.querySelector('input[name="modalidad"]:checked').value;
+            lineaEntrega = "*Modalidad:* " + m;
+        } else {
+            lineaEntrega = "*A domicilio:* " + (chkDomicilio.checked ? "Sí" : "No");
+        }
+
+        const mensaje =
+            "Vengo de la página de Mr. Fix-IT.\n\n" +
+            "*Servicio:* " + servicio + "\n" +
+            "*Dispositivo:* " + dispositivo + "\n" +
+            lineaEntrega + "\n" +
+            "*Problema:* " + problema;
+
+        const url = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(mensaje);
+        window.open(url, "_blank");
+    });
+</script>
+
+</body>
+</html>
